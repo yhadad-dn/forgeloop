@@ -6,7 +6,7 @@
 
 **Gated workflow skills for agentic planning, implementation, review, and repair.**
 
-**Current version: 0.18.0** (see [`CHANGELOG.md`](CHANGELOG.md) for release notes; the
+**Current version: 0.19.0** (see [`CHANGELOG.md`](CHANGELOG.md) for release notes; the
 version of record is `.claude-plugin/plugin.json`).
 
 ForgeLoop is a portable Claude/Codex workflow pack for teams that want agentic coding
@@ -206,7 +206,8 @@ flowchart TD
 
 3. **Stage 2: Evidence Source Map**
    Rank runtime evidence, specs/contracts, dependency behavior, and data shape.
-   Conflicts require user resolution — no autonomous choices.
+   Conflicts require user resolution — no autonomous choices, outside ForgeLoop
+   Autonomous Mode (see `autonomous-mode.md`).
 
 4. **Stage 3: Reproduction Gate**
    Establish a deterministic reproduction (failing test, failing command, log trace, or
@@ -275,7 +276,8 @@ flowchart TD
    candidates the request doesn't already name.
 
 4. **Stage 3: Decision Gate**  
-   Surface every unresolved decision. The user resolves each one. No autonomous choices.
+   Surface every unresolved decision. The user resolves each one. No autonomous choices,
+   outside ForgeLoop Autonomous Mode (see `autonomous-mode.md`).
 
 5. **Stage 4: Plan Generation**  
    Write the plan using only validated requirements, approved sources, and explicit user

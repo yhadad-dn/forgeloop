@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.19.0
+
+- **ForgeLoop Autonomous Mode**: say "move to auto mode" or "autonomous mode" to put a
+  session into a higher-authority mode (new `autonomous-mode.md`, pointed to from
+  `conventions.md`). The session confirms the objective once, then stops waiting for
+  approval on plan-loop/implement-loop/debug-loop's judgment-call gates and picks its own
+  recommended choice, announcing it the next time it reports — the same act-then-announce
+  idiom cluster-loop's allocation gate already uses. It stops only for: the goal is
+  achieved; a bug, error, or problem that changes the design completely (hard aborts, a
+  dirty tree, any `ERROR` run-proof state are never bypassed — they are this stop
+  condition); or a pending decision worth more than $200 (Claude/Claude Code or GPU/cluster
+  billing, judged against a documented rate-of-thumb table, not live metering). An explicit
+  exit phrase also ends it at any time. While active, every turn re-arms the 57-minute idle
+  checkpoint instead of only turns that answer the user, so it never fires mid-mission; no
+  change to `hooks/session_picker.py` was needed for this. Separate from Claude Code's own
+  harness-level "Auto Mode" — always called "ForgeLoop Autonomous Mode" to avoid confusion.
+  `conventions.md` gained this one new section while staying within its own 70-line cap, by
+  tightening four existing spots without changing any rule.
+
 ## 0.18.0
 
 - **plan-loop's converged-plan presentation is richer**: Stage 7 now shows, in plain
