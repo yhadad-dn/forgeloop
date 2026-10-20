@@ -69,12 +69,27 @@ NONE — plan may not proceed to approval with any entry here.
 requirement (REQ-N), an authoritative source, or an explicit user decision. No
 autonomous choices permitted.}
 
+### New Code And How It Connects
+
+{Required. Short bullets. For each new class or function: which file holds it, and one
+short sentence on what it does. Show existing project code it talks to as a plain
+labeled box, one short sentence each — do not expand existing code's internals here.
+When the plan adds no new class or function, write one line instead: "This plan adds
+no new code to diagram." plus one short reason why (doc-only change, config-only
+change, or a pure deletion).}
+
+### Why This Design Stays Simple
+
+{Required. Short bullets: which existing pattern each part of the design reuses, what
+(if anything) is genuinely new and why it has to be new, and a closing line confirming
+no extra code or steps were added beyond what the task needs.}
+
 ## Files / Modules
 
-| Action | Path | Purpose |
-|--------|------|---------|
-| create | {path} | {purpose} |
-| modify | {path} | {purpose} |
+| Action | Path | Purpose | Change |
+|--------|------|---------|--------|
+| create | {path} | {purpose} | {what changes, and how} |
+| modify | {path} | {purpose} | {what changes, and how} |
 
 ## Classes / Functions / Signatures
 
@@ -131,9 +146,11 @@ def function_name(param: Type) -> ReturnType:
 {commands}
 ```
 
-**Run proof** (see `../implement-loop/run-proof.md`):
+**Run proof** (see `../implement-loop/run-proof.md`): one `RUN_PROOF` block per task
+from the Task Breakdown — that file requires every task to carry one, and Stage 7
+presents one proof bullet per task from these blocks.
 ```text
-RUN_PROOF:
+RUN_PROOF (TASK-1, {task title}):
   device: {cpu | gpu | not_applicable}
   command: {exact command}
   cwd: {directory}
@@ -172,3 +189,6 @@ Before submitting the plan for review, verify:
 | Signature consistency | Signatures in "Classes / Functions" match usage in "Task Breakdown" |
 | Handoff completeness | "implement-loop Handoff" section is filled and actionable |
 | Run proof | Handoff has a complete `RUN_PROOF` with a change-specific pass criterion beyond exit code 0 |
+| File-change tracking | Every row in "Files / Modules" has a non-empty `Change` column |
+| New-code summary | "Design" has a non-empty "New Code And How It Connects" part, or its "no new code" line |
+| Design-reuse summary | "Design" has a non-empty "Why This Design Stays Simple" part |

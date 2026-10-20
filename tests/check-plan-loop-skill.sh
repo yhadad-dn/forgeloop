@@ -223,14 +223,14 @@ check_absent \
     "codex"
 
 check \
-    "plan-format.md handoff includes RUN_PROOF" \
+    "plan-format.md handoff includes a per-task RUN_PROOF" \
     "$SKILL_DIR/plan-loop/plan-format.md" \
-    "RUN_PROOF:"
+    "RUN_PROOF \(TASK-1"
 
 check \
-    "plan-loop-plan.md handoff includes RUN_PROOF" \
+    "plan-loop-plan.md handoff includes a per-task RUN_PROOF" \
     "$TMPL_DIR/plan-loop-plan.md" \
-    "RUN_PROOF:"
+    "RUN_PROOF \(TASK-1"
 
 check \
     "plan-loop/review-gates.md handoff reviewer checks RUN_PROOF" \

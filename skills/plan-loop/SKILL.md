@@ -139,6 +139,15 @@ After generating the plan, verify:
 4. **No placeholders**: no `TODO`, `TBD`, or `...` remain in the plan.
 5. **Signature consistency**: all function/class signatures are consistent across the
    plan sections.
+6. **File-change tracking**: every row in "Files / Modules" has a non-empty `Change`
+   column.
+7. **New-code summary**: "Design" has a non-empty "New Code And How It Connects" part,
+   or its "no new code" line.
+8. **Design-reuse summary**: "Design" has a non-empty "Why This Design Stays Simple"
+   part.
+9. **Handoff completeness**: "implement-loop Handoff" is filled and actionable.
+10. **Run proof**: Handoff has a complete `RUN_PROOF` per task with a change-specific
+    pass criterion beyond exit code 0.
 
 If any check fails, revise the plan before entering Stage 6. Do not proceed while any
 check is failing.
@@ -154,14 +163,52 @@ There is no Codex review in `plan-loop`; the running code is proven later by the
 
 ## Stage 7: Approval Gate
 
-When all Stage 5 checks and Stage 6 gates pass:
+When all Stage 5 checks and Stage 6 gates pass, present the plan using the shape below.
+Every part is reformatted from content the plan already holds (its Goal, User Request
+Summary, Task Breakdown, Files / Modules table, and Design section) — never invent new
+content at presentation time. The one exception is FILE STRUCTURE's untouched neighbor
+files: those come from a live listing of the touched directories, not from the plan
+file, since the plan never lists files it does not change. Write every part in plain
+English, short sentences, and bullets: never name a stage, task, or requirement by its
+tracking label (no "REQ-3", no "TASK-2") in this user-facing text.
 
-1. Report `plan_path` to the user.
-2. Summarize the plan in one paragraph.
-3. List any non-blocking findings from Stage 6.
-4. **A plan with unresolved decisions may not be presented for approval.** Verify
-   the "Unresolved Decisions" section is `NONE` before presenting.
-5. **Wait for explicit user approval before handing off to `implement-loop`.**
+1. Report `plan_path` to the user as the header line `STATUS: Plan ready — {plan title}`.
+2. **WHAT THIS IS FOR**: one or two short bullets, built from the plan's Goal and User
+   Request Summary — what started this plan, and what the finished work lets the user do.
+3. **WHAT WE WILL DO**: one bullet per main piece of work from the Task Breakdown, in
+   plain words, with no task numbers.
+4. **HOW THE WORK FLOWS**: the flow-chart format from `conventions.md`, unchanged, built
+   from the Task Breakdown's order and dependencies. Since none of the plan's work has
+   started yet, every step shows ⬜.
+5. **FILE STRUCTURE**: the full relevant part of the repo tree — every file in the
+   touched directories, not only the touched files, so the reader sees new and changed
+   files next to their untouched neighbors. Each file gets a label from the Files /
+   Modules table's `Action` column: blank for untouched, `modify` for an `Action` of
+   `modify`, `new` for an `Action` of `create`. Show the filename in yellow for `modify`
+   and green for `new` when the output surface supports color; always show the word
+   label too, since not every surface shows color. The table's `Change` column (what
+   changes, and how) is not this label's source.
+6. **DESIGN: NEW CODE AND HOW IT CONNECTS**: reformat the plan's "New Code And How It
+   Connects" part as a short diagram — each new class or function, its file, a one-line
+   caption, and plain labeled boxes for the existing project code it talks to. When the
+   plan's "no new code" line applies, show that one line instead of a diagram.
+7. **WHY WE CHOSE THIS DESIGN**: reformat the plan's Design narrative into four short,
+   labeled bullet groups — the problem, the choice made, its cost or risk (or "very
+   little", when the Design narrative and Risks table name none), and the other ways it
+   could have been done (or "we only saw one good way to do this").
+8. **WHY THE DESIGN STAYS SIMPLE**: reformat the plan's "Why This Design Stays Simple"
+   part as bullets.
+9. **HOW WE WILL PROVE IT WORKS**: one bullet per task's `RUN_PROOF` entry from the
+   "implement-loop Handoff" section, in plain English — what will be run or shown (the
+   command, or the dry-run trace, for a `device: not_applicable` task), and what counts
+   as success, without reprinting the raw `RUN_PROOF` block.
+10. **THINGS WORTH FLAGGING**: list any non-blocking findings from Stage 6, or "nothing
+    to flag".
+11. **A plan with unresolved decisions may not be presented for approval.** Verify
+    the "Unresolved Decisions" section is `NONE` before presenting; state it plainly
+    ("Everything above is settled. Nothing is left open.").
+12. **Wait for explicit user approval before handing off to `implement-loop`.** Close
+    by asking: "Do you approve this plan, so we can start building it?"
 
 Do not invoke `implement-loop` automatically.
 

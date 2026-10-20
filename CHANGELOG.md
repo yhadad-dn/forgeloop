@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.18.0
+
+- **plan-loop's converged-plan presentation is richer**: Stage 7 now shows, in plain
+  English bullets with no internal stage/task/requirement labels: what the plan is for,
+  what will be done, the existing flow chart, a full file-tree view of the relevant repo
+  paths (every file, touched or not, labeled blank/`modify`/`new`, with color on surfaces
+  that support it and the word label always shown too), a diagram of any new code and how
+  it connects to the rest of the project (or a one-line "no new code" note), why the
+  design was chosen (problem, choice, cost, alternatives), why the design stays simple,
+  how the work will be proven, and any non-blocking findings. The plan format
+  (`plan-format.md`, `templates/plan-loop-plan.md`) gained a `Change` column on the Files /
+  Modules table and two new required Design parts ("New Code And How It Connects", "Why
+  This Design Stays Simple") so Stage 7 mostly reformats what a plan already has to hold
+  (its one exception: the file tree's untouched neighbor files come from a live
+  directory listing, not the plan); Stage 6 now blocks a plan missing any of these.
+
 ## 0.17.1
 
 - **Run card keeps SLURM ids**: the shown command no longer drops the value of `--jobid`,

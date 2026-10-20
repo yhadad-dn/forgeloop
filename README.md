@@ -6,7 +6,7 @@
 
 **Gated workflow skills for agentic planning, implementation, review, and repair.**
 
-**Current version: 0.17.1** (see [`CHANGELOG.md`](CHANGELOG.md) for release notes; the
+**Current version: 0.18.0** (see [`CHANGELOG.md`](CHANGELOG.md) for release notes; the
 version of record is `.claude-plugin/plugin.json`).
 
 ForgeLoop is a portable Claude/Codex workflow pack for teams that want agentic coding
@@ -283,15 +283,18 @@ flowchart TD
 
 6. **Stage 5: Plan Self-Check**  
    Verify requirement coverage, source traceability, no unresolved decisions, no
-   placeholders, and signature consistency.
+   placeholders, signature consistency, file-change tracking, and the new-code and
+   design-reuse summaries.
 
 7. **Stage 6: Reviewer Gate**  
    Internal passes (completeness, traceability, consistency, feasibility, handoff).
    Blocking findings enter the repair loop.
 
 8. **Stage 7: Approval Gate**  
-   Report the final plan path. Wait for explicit user approval before handing off to
-   `implement-loop`.
+   Present the plan in plain English: what it is for, what will be done, a flow chart, a
+   full relevant file tree, a new-code diagram (if any), why the design was chosen and
+   why it stays simple, and how it will be proven. Wait for explicit user approval before
+   handing off to `implement-loop`.
 
 Then ask Claude to plan first:
 
