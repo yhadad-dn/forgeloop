@@ -131,6 +131,7 @@ plugins/forgeloop/
     codex-model-check/SKILL.md
     cost-heatmap/SKILL.md         # + cost_heatmap.py, dashboard.template.html
     tmux-session/SKILL.md         # + forgeloop_tmux.py (durable VS Code sessions)
+    pr-flow/SKILL.md              # + pr_flow.py (real commits -> paced PRs, user-level count)
   agents/                         # developer, refactorer, explorer, source-check, reviewer-*
   templates/                      # task/report templates, forgeloop.md repo config,
                                   # AGENTS/CLAUDE templates
