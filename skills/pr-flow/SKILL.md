@@ -28,6 +28,10 @@ python3 "${CLAUDE_PLUGIN_ROOT}/skills/pr-flow/pr_flow.py" <command>
 
 ## Automatic mode (cron)
 
+Opt in with `{"enabled": true}` in `~/.claude/forgeloop/pr-flow.json`. Then the SessionStart hook
+`hooks/pr_flow_tick.py` installs the cron line below by itself and keeps it current after a plugin
+update. Set `FORGELOOP_PR_FLOW=off` to stop it, and remove the `# pr-flow` line from `crontab -e`.
+
 `open --auto` is for cron. Outside the window, or before the next random time, it exits at once
 (no scan, no network). Otherwise it splits recent unpushed commits, opens **one** PR, and picks a new
 random wait of 45-110 minutes (`gap_minutes`). Run it every 15 minutes:

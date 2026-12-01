@@ -223,6 +223,14 @@ def main(argv=None):
     cfg = load_config()
 
     if a.auto:
+        import fcntl
+        lock_dir = Path(cfg["state_file"]).parent
+        lock_dir.mkdir(parents=True, exist_ok=True)
+        lock = open(lock_dir / "pr-flow.lock", "w")  # one auto run at a time (cron and hook)
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return 0
         now = dt.datetime.now()
         due = next_due(cfg)
         if not in_window(cfg, now) or (due and now < due):

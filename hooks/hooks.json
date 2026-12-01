@@ -1,5 +1,5 @@
 {
-  "description": "Injects ForgeLoop conventions at session start, refreshes the cost heat map in the background, and shows live session cost above the prompt",
+  "description": "Injects ForgeLoop conventions at session start, refreshes the cost heat map in the background, keeps pr-flow running when you opt in, and shows live session cost above the prompt",
   "hooks": {
     "SessionStart": [
       {
@@ -18,6 +18,11 @@
             "type": "command",
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/session_picker.py\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/pr_flow_tick.py\"",
+            "timeout": 5
           }
         ]
       }

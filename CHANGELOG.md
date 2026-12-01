@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.20.0
+
+- **pr-flow skill** (`/forgeloop:pr-flow scan | plan | open | report`): opens pull requests for
+  your own real commits. It never invents changes, never uses the default branch as a PR head,
+  and is a dry run unless you pass `--yes`. The PR count is read at GitHub user level. After each
+  PR it waits a random 45-110 minutes (`gap_minutes`) inside a daily window (default 09:00-19:00,
+  max 12 a day). Old branches (older than 3 days) and big branches (over 15 commits) are not opened.
+  `--split` makes one branch per independent unpushed commit on the default branch.
+- **pr-flow stays running, opt-in**: a new SessionStart hook (`hooks/pr_flow_tick.py`) installs one
+  crontab line (`# pr-flow`, every 15 minutes) and starts one `open --auto` run. It does nothing
+  unless `~/.claude/forgeloop/pr-flow.json` contains `{"enabled": true}`; `FORGELOOP_PR_FLOW=off`
+  disables it. The cron line runs the newest installed ForgeLoop version, so plugin auto-update
+  (`autoUpdate` on the marketplace) needs no cron change. A file lock stops cron and the hook from
+  running together.
+
 ## 0.19.0
 
 - **ForgeLoop Autonomous Mode**: say "move to auto mode" or "autonomous mode" to put a
